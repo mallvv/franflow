@@ -1,0 +1,105 @@
+FranFlow
+Smarter Franchise Operations
+1
+
+The Problem
+- Franchises use fragmented tools for operations, causing inefficiency.
+- No centralized view for classes, payments, or labor tracking.
+- Legacy systems are complex and outdated.
+
+FranFlow: The Solution
+- ALL-IN-ONE MOBILE-FIRST FRANCHISE OPERATIONS PLATFORM.
+- MODULES FOR LABOR, PAYMENTS, ROSTER, LEAD PIPELINE, AND MORE.
+- SEAMLESS CRM INTEGRATION AND REAL-TIME ANALYTICS.
+
+Market Opportunity
+- $1.7B global franchise software market in 2024.
+- Projected to grow to $4.5B by 2034.
+- Growing demand for AI-driven, mobile franchise solutions.
+
+Product Highlights
+- MASTER DASHBOARD: OVERVIEW OF ALL CLASSES AND LOCATIONS.
+- LEAD DEVELOPMENT: VISUAL PIPELINE FROM LEAD TO ENROLLMENT.
+- LABOR & GROSS TRACKER: CLASS-LEVEL PROFITABILITY INSIGHTS.
+- SUMMER CAMP MODULE: SEASONAL PAYMENTS AND ROSTERS.
+- EMPLOYEE CLOCK-IN/OUT AND CRM SYNC.
+
+Competitive Advantage
+- Mobile-first, modern UX.
+- Built-in AI insights.
+- Specialized for class-based and seasonal franchises.
+- Modular and scalable for all franchise sizes.
+
+Roadmap & Milestones
+2025
+- Q3–Q4 2025: MVP launch (core modules)
+2026
+- H1 2026: CRM integration & mobile rollout
+2026
+- H2 2026: AI engine & seasonal modules
+2027
+Global expansion & enterprise clients
+
+Development Requirements
+
+Digital Marketing 
+In addition to development, FranFlow’s offshore team can provide Digital Marketing support:
+
+• Facebook & Instagram advertising management
+• Campaign setup in Facebook Business Manager
+• Ad creatives (images, videos, copywriting)
+• Lead generation and brand awareness strategies
+• Weekly performance reporting and optimization
+• Integration of ad data into FranFlow analytics
+
+
+FranFlow – Dev Requirements
+This document outlines the complete functional and technical requirements for the development of the FranFlow franchise operations platform. The primary goal is to provide an intuitive, mobile-first SaaS application for managing franchise systems. The initial development phase will prioritize the 'Lead Process Automation' module.
+
+1. Lead Process Automation (High Priority)
+Manage leads through stages: Lead → Trial → Enrolled
+ Visual Kanban board interface with drag-and-drop functionality
+Automated notifications and task generation at each stage
+Sync with integrated CRMs (Salesforce, HubSpot, Zoho)
+Track lead status changes, timestamps, and franchisee assigned
+Conversion rate analytics and stage duration reporting
+
+FranFlow – Dev Requirements
+2. Labor & Gross Management
+Track labor hours and cost per class
+Gross revenue tracking by class/location
+Visual comparison charts of labor % vs. gross revenue
+Threshold alerts (e.g., labor > 30% of gross)
+3. Master Dashboard
+Overview of all franchise units, classes, and owners
+Sprint progress tracking
+Filter by region, franchisee, or program type
+
+4. Payment Tracking & Reports
+Track royalty payments and outstanding dues
+Generate P&L statements by location
+Automated reminders for payment deadlines
+Export reports in PDF/Excel format
+5. Summer Camp Module
+Register participants in seasonal programs
+Generate rosters with attendance tracking
+Payment processing and receipts
+Camp-specific progress and feedback tracking
+
+FranFlow – Dev Requirements
+6. Employee Time Tracking
+Clock-in/clock-out functionality with GPS/geofencing
+ Facial recognition (optional) for verification
+Timesheet summaries and payroll export options
+7. CRM Integration
+Two-way data sync with Salesforce, HubSpot, Zoho
+Log lead activity and communications
+Ensure real-time updates between systems
+8. AI-Powered Insights (Phase 2)
+ Predictive lead conversion scoring
+Staffing recommendations based on trends
+KPI benchmarking across locations
+
+Iinterface showcases how leads progress from initial contact to trial and enrollment with real-time status and metrics. Pipeline
+
+14

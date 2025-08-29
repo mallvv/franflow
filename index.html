@@ -1,0 +1,2231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FranFlow - Franchise Operations Management</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Left Navigation Sidebar -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <i class="fas fa-chart-line"></i>
+                <span>FranFlow</span>
+            </div>
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        
+        <ul class="sidebar-menu">
+            <li class="menu-item active" data-screen="dashboard">
+                <i class="fas fa-tachometer-alt"></i>
+                <span>Dashboard</span>
+            </li>
+            <li class="menu-item" data-screen="leads">
+                <i class="fas fa-users"></i>
+                <span>Lead Process Automation</span>
+            </li>
+            <li class="menu-item" data-screen="labor">
+                <i class="fas fa-clock"></i>
+                <span>Labor & Gross</span>
+            </li>
+            <li class="menu-item" data-screen="payments">
+                <i class="fas fa-credit-card"></i>
+                <span>Payments & Reports</span>
+            </li>
+            <li class="menu-item" data-screen="summer-camp">
+                <i class="fas fa-campground"></i>
+                <span>Summer Camp</span>
+            </li>
+            <li class="menu-item" data-screen="employees">
+                <i class="fas fa-user-tie"></i>
+                <span>Employee Time</span>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+        <!-- Top Navigation Bar -->
+        <header class="top-nav">
+            <div class="breadcrumb">
+                <span id="breadcrumbText">Dashboard</span>
+            </div>
+            
+            <div class="top-nav-right">
+                <div class="location-selector">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <select id="locationSelect">
+                        <option>All Locations</option>
+                        <option>Downtown Center</option>
+                        <option>Westside Studio</option>
+                        <option>North Campus</option>
+                    </select>
+                </div>
+                
+                <div class="user-profile">
+                    <div class="notifications">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge">3</span>
+                    </div>
+                    <div class="user-avatar">
+                        <img src="https://via.placeholder.com/32x32" alt="User Avatar">
+                        <span>Admin User</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Screen Content -->
+        <div class="screen-content">
+                            <!-- Dashboard Screen -->
+                <div class="screen active" id="dashboard">
+                    <div class="dashboard-header">
+                        <h1>Master Dashboard</h1>
+                        <div class="quick-actions">
+                            <button class="btn btn-primary"><i class="fas fa-plus"></i> New Lead</button>
+                            <button class="btn btn-secondary"><i class="fas fa-file-export"></i> Export Report</button>
+                            <button class="btn btn-secondary"><i class="fas fa-cog"></i> Settings</button>
+                        </div>
+                    </div>
+
+                    <!-- Dashboard Filters -->
+                    <div class="dashboard-filters">
+                        <div class="filter-group">
+                            <label>Region:</label>
+                            <select>
+                                <option>All Regions</option>
+                                <option>North Region</option>
+                                <option>South Region</option>
+                                <option>East Region</option>
+                                <option>West Region</option>
+                            </select>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <label>Franchisee:</label>
+                            <select>
+                                <option>All Franchisees</option>
+                                <option>John Smith</option>
+                                <option>Sarah Wilson</option>
+                                <option>Mike Johnson</option>
+                            </select>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <label>Program Type:</label>
+                            <select>
+                                <option>All Programs</option>
+                                <option>Soccer</option>
+                                <option>Basketball</option>
+                                <option>Swimming</option>
+                                <option>Tennis</option>
+                                <option>Dance</option>
+                            </select>
+                        </div>
+                        
+                        <button class="btn btn-secondary">Apply Filters</button>
+                    </div>
+
+                <!-- KPI Cards -->
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-icon revenue">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <div class="kpi-content">
+                            <h3>Total Revenue</h3>
+                            <p class="kpi-value">$127,450</p>
+                            <span class="kpi-change positive">+12.5% <i class="fas fa-arrow-up"></i></span>
+                        </div>
+                    </div>
+                    
+                    <div class="kpi-card">
+                        <div class="kpi-icon leads">
+                            <i class="fas fa-user-plus"></i>
+                        </div>
+                        <div class="kpi-content">
+                            <h3>New Leads</h3>
+                            <p class="kpi-value">89</p>
+                            <span class="kpi-change positive">+8.2% <i class="fas fa-arrow-up"></i></span>
+                        </div>
+                    </div>
+                    
+                    <div class="kpi-card">
+                        <div class="kpi-icon labor">
+                            <i class="fas fa-percentage"></i>
+                        </div>
+                        <div class="kpi-content">
+                            <h3>Labor %</h3>
+                            <p class="kpi-value">28.3%</p>
+                            <span class="kpi-change negative">+2.1% <i class="fas fa-arrow-up"></i></span>
+                        </div>
+                    </div>
+                    
+                    <div class="kpi-card">
+                        <div class="kpi-icon conversion">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="kpi-content">
+                            <h3>Conversion Rate</h3>
+                            <p class="kpi-value">34.7%</p>
+                            <span class="kpi-change positive">+5.8% <i class="fas fa-arrow-up"></i></span>
+                        </div>
+                    </div>
+                    
+                    <div class="kpi-card">
+                        <div class="kpi-icon enrollment">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <div class="kpi-content">
+                            <h3>Enrollments</h3>
+                            <p class="kpi-value">156</p>
+                            <span class="kpi-change positive">+15.3% <i class="fas fa-arrow-up"></i></span>
+                        </div>
+                    </div>
+                    
+                    <div class="kpi-card">
+                        <div class="kpi-icon failed-payments">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="kpi-content">
+                            <h3>Failed Payments</h3>
+                            <p class="kpi-value">12</p>
+                            <span class="kpi-change negative">+3 <i class="fas fa-arrow-up"></i></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Section -->
+                <div class="charts-section">
+                    <div class="chart-container">
+                        <h3>Revenue Trends</h3>
+                        <div class="chart-placeholder line-chart">
+                            <div class="chart-line"></div>
+                            <div class="chart-points">
+                                <div class="point"></div>
+                                <div class="point"></div>
+                                <div class="point"></div>
+                                <div class="point"></div>
+                                <div class="point"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-container">
+                        <h3>Labor Costs</h3>
+                        <div class="chart-placeholder bar-chart">
+                            <div class="bar" style="height: 60%"></div>
+                            <div class="bar" style="height: 80%"></div>
+                            <div class="bar" style="height: 45%"></div>
+                            <div class="bar" style="height: 90%"></div>
+                            <div class="bar" style="height: 70%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-container">
+                        <h3>Lead Sources</h3>
+                        <div class="chart-placeholder pie-chart">
+                            <div class="pie-segment" style="--start: 0deg; --end: 120deg; --color: #5e72e4;"></div>
+                            <div class="pie-segment" style="--start: 120deg; --end: 240deg; --color: #f5365c;"></div>
+                            <div class="pie-segment" style="--start: 240deg; --end: 360deg; --color: #11cdef;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sprint Progress Tracking -->
+                <div class="sprint-progress">
+                    <div class="section-header">
+                        <h3><i class="fas fa-rocket"></i> Sprint Progress Tracking</h3>
+                        <p class="section-subtitle">Q2 2024 Performance Overview</p>
+                    </div>
+                    
+                    <div class="sprint-grid">
+                        <div class="sprint-card primary">
+                            <div class="card-header">
+                                <div class="card-icon">
+                                    <i class="fas fa-bullseye"></i>
+                                </div>
+                                <div class="card-title">
+                                    <h4>Q2 2024 Goals</h4>
+                                    <span class="card-subtitle">Enrollment Targets</span>
+                                </div>
+                            </div>
+                            
+                            <div class="progress-section">
+                                <div class="progress-circle">
+                                    <svg class="progress-ring" width="120" height="120">
+                                        <circle class="progress-ring-bg" cx="60" cy="60" r="54" stroke-width="8"/>
+                                        <circle class="progress-ring-fill" cx="60" cy="60" r="54" stroke-width="8" 
+                                                stroke-dasharray="339.292" stroke-dashoffset="84.823" style="--progress: 75"/>
+                                    </svg>
+                                    <div class="progress-text">
+                                        <span class="progress-percentage">75%</span>
+                                        <span class="progress-label">Complete</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="progress-details">
+                                    <div class="metric-row">
+                                        <div class="metric-item">
+                                            <span class="metric-label">Target</span>
+                                            <span class="metric-value target">200</span>
+                                        </div>
+                                        <div class="metric-item">
+                                            <span class="metric-label">Current</span>
+                                            <span class="metric-value current">150</span>
+                                        </div>
+                                    </div>
+                                    <div class="metric-gap">
+                                        <span class="gap-label">50 remaining</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="sprint-card success">
+                            <div class="card-header">
+                                <div class="card-icon">
+                                    <i class="fas fa-dollar-sign"></i>
+                                </div>
+                                <div class="card-title">
+                                    <h4>Revenue Target</h4>
+                                    <span class="card-subtitle">Financial Goals</span>
+                                </div>
+                            </div>
+                            
+                            <div class="progress-section">
+                                <div class="progress-circle">
+                                    <svg class="progress-ring" width="120" height="120">
+                                        <circle class="progress-ring-bg" cx="60" cy="60" r="54" stroke-width="8"/>
+                                        <circle class="progress-ring-fill" cx="60" cy="60" r="54" stroke-width="8" 
+                                                stroke-dasharray="339.292" stroke-dashoffset="108.574" style="--progress: 68"/>
+                                    </svg>
+                                    <div class="progress-text">
+                                        <span class="progress-percentage">68%</span>
+                                        <span class="progress-label">Complete</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="progress-details">
+                                    <div class="metric-row">
+                                        <div class="metric-item">
+                                            <span class="metric-label">Target</span>
+                                            <span class="metric-value target">$150K</span>
+                                        </div>
+                                        <div class="metric-item">
+                                            <span class="metric-label">Current</span>
+                                            <span class="metric-value current">$102K</span>
+                                        </div>
+                                    </div>
+                                    <div class="metric-gap">
+                                        <span class="gap-label">$48K remaining</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="sprint-card warning">
+                            <div class="card-header">
+                                <div class="card-icon">
+                                    <i class="fas fa-chart-line"></i>
+                                </div>
+                                <div class="card-title">
+                                    <h4>Lead Conversion</h4>
+                                    <span class="card-subtitle">Performance Metrics</span>
+                                </div>
+                            </div>
+                            
+                            <div class="progress-section">
+                                <div class="progress-circle">
+                                    <svg class="progress-ring" width="120" height="120">
+                                        <circle class="progress-ring-bg" cx="60" cy="60" r="54" stroke-width="8"/>
+                                        <circle class="progress-ring-fill" cx="60" cy="60" r="54" stroke-width="8" 
+                                                stroke-dasharray="339.292" stroke-dashoffset="61.072" style="--progress: 82"/>
+                                    </svg>
+                                    <div class="progress-text">
+                                        <span class="progress-percentage">82%</span>
+                                        <span class="progress-label">Complete</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="progress-details">
+                                    <div class="metric-row">
+                                        <div class="metric-item">
+                                            <span class="metric-label">Target</span>
+                                            <span class="metric-value target">35%</span>
+                                        </div>
+                                        <div class="metric-item">
+                                            <span class="metric-label">Current</span>
+                                            <span class="metric-value current">28.7%</span>
+                                        </div>
+                                    </div>
+                                    <div class="metric-gap">
+                                        <span class="gap-label">6.3% remaining</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Franchise Overview -->
+                <div class="franchise-overview">
+                    <div class="section-header">
+                        <h3><i class="fas fa-building"></i> Franchise Overview</h3>
+                        <p class="section-subtitle">Complete Network Status & Performance</p>
+                    </div>
+                    
+                    <div class="overview-grid">
+                        <div class="overview-card units">
+                            <div class="card-visual">
+                                <div class="visual-icon">
+                                    <i class="fas fa-store"></i>
+                                </div>
+                                <div class="visual-number">12</div>
+                                <div class="visual-label">Total Units</div>
+                            </div>
+                            
+                            <div class="card-stats">
+                                <div class="stat-item">
+                                    <div class="stat-indicator active"></div>
+                                    <div class="stat-content">
+                                        <span class="stat-value">10</span>
+                                        <span class="stat-label">Active Units</span>
+                                    </div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-indicator new"></div>
+                                    <div class="stat-content">
+                                        <span class="stat-value">2</span>
+                                        <span class="stat-label">New Units</span>
+                                    </div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-indicator inactive"></div>
+                                    <div class="stat-content">
+                                        <span class="stat-value">0</span>
+                                        <span class="stat-label">Inactive</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="card-footer">
+                                <span class="status-text">83% Active Rate</span>
+                                <div class="status-bar">
+                                    <div class="status-fill active" style="width: 83%"></div>
+                                    <div class="status-fill new" style="width: 17%"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="overview-card classes">
+                            <div class="card-visual">
+                                <div class="visual-icon">
+                                    <i class="fas fa-chalkboard-teacher"></i>
+                                </div>
+                                <div class="visual-number">48</div>
+                                <div class="visual-label">Total Classes</div>
+                            </div>
+                            
+                            <div class="card-stats">
+                                <div class="stat-item">
+                                    <div class="stat-indicator active"></div>
+                                    <div class="stat-content">
+                                        <span class="stat-value">42</span>
+                                        <span class="stat-label">Active Classes</span>
+                                    </div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-indicator new"></div>
+                                    <div class="stat-content">
+                                        <span class="stat-value">6</span>
+                                        <span class="stat-label">New Classes</span>
+                                    </div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-indicator inactive"></div>
+                                    <div class="stat-content">
+                                        <span class="stat-value">0</span>
+                                        <span class="stat-label">Inactive</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="card-footer">
+                                <span class="status-text">88% Active Rate</span>
+                                <div class="status-bar">
+                                    <div class="status-fill active" style="width: 88%"></div>
+                                    <div class="status-fill new" style="width: 12%"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="overview-card owners">
+                            <div class="card-visual">
+                                <div class="visual-icon">
+                                    <i class="fas fa-user-tie"></i>
+                                </div>
+                                <div class="visual-number">15</div>
+                                <div class="visual-label">Total Owners</div>
+                            </div>
+                            
+                            <div class="card-stats">
+                                <div class="stat-item">
+                                    <div class="stat-indicator active"></div>
+                                    <div class="stat-content">
+                                        <span class="stat-value">12</span>
+                                        <span class="stat-label">Active Owners</span>
+                                    </div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-indicator new"></div>
+                                    <div class="stat-content">
+                                        <span class="stat-value">3</span>
+                                        <span class="stat-label">New Owners</span>
+                                    </div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-indicator inactive"></div>
+                                    <div class="stat-content">
+                                        <span class="stat-value">0</span>
+                                        <span class="stat-label">Inactive</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="card-footer">
+                                <span class="status-text">80% Active Rate</span>
+                                <div class="status-bar">
+                                    <div class="status-fill active" style="width: 80%"></div>
+                                    <div class="status-fill new" style="width: 20%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity Feed -->
+                <div class="activity-feed">
+                    <h3>Recent Activity</h3>
+                    <div class="activity-list">
+                        <div class="activity-item">
+                            <div class="activity-icon new-lead">
+                                <i class="fas fa-user-plus"></i>
+                            </div>
+                            <div class="activity-content">
+                                <p><strong>New lead</strong> added by John Smith</p>
+                                <span class="activity-time">2 minutes ago</span>
+                            </div>
+                        </div>
+                        
+                        <div class="activity-item">
+                            <div class="activity-icon enrollment">
+                                <i class="fas fa-graduation-cap"></i>
+                            </div>
+                            <div class="activity-content">
+                                <p><strong>Enrollment</strong> completed for Sarah Johnson</p>
+                                <span class="activity-time">15 minutes ago</span>
+                            </div>
+                        </div>
+                        
+                        <div class="activity-item">
+                            <div class="activity-icon payment">
+                                <i class="fas fa-credit-card"></i>
+                            </div>
+                            <div class="activity-content">
+                                <p><strong>Payment received</strong> from Downtown Center</p>
+                                <span class="activity-time">1 hour ago</span>
+                            </div>
+                        </div>
+                        
+                        <div class="activity-item">
+                            <div class="activity-icon labor">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="activity-content">
+                                <p><strong>Labor alert</strong> - Westside Studio at 32%</p>
+                                <span class="activity-time">2 hours ago</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Digital Marketing Performance -->
+                <div class="digital-marketing">
+                    <div class="section-header">
+                        <h3><i class="fas fa-ad"></i> Digital Marketing Performance</h3>
+                        <p class="section-subtitle">Campaign Analytics & ROI Tracking</p>
+                    </div>
+                    
+                    <div class="marketing-overview">
+                        <div class="overview-stats">
+                            <div class="stat-card total-spend">
+                                <div class="stat-header">
+                                    <i class="fas fa-dollar-sign"></i>
+                                    <span>Total Spend</span>
+                                </div>
+                                <div class="stat-value">$4,250</div>
+                                <div class="stat-change positive">+12.5% vs last month</div>
+                            </div>
+                            
+                            <div class="stat-card total-revenue">
+                                <div class="stat-header">
+                                    <i class="fas fa-chart-line"></i>
+                                    <span>Revenue Generated</span>
+                                </div>
+                                <div class="stat-value">$12,800</div>
+                                <div class="stat-change positive">+18.3% vs last month</div>
+                            </div>
+                            
+                            <div class="stat-card avg-roi">
+                                <div class="stat-header">
+                                    <i class="fas fa-percentage"></i>
+                                    <span>Average ROI</span>
+                                </div>
+                                <div class="stat-value">301%</div>
+                                <div class="stat-change positive">+8.7% vs last month</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="marketing-metrics">
+                        <div class="marketing-card facebook">
+                            <div class="card-header">
+                                <div class="platform-icon">
+                                    <i class="fab fa-facebook"></i>
+                                </div>
+                                <div class="platform-info">
+                                    <h4>Facebook Ads</h4>
+                                    <span class="platform-status active">Active Campaigns</span>
+                                </div>
+                                <div class="campaign-count">3 campaigns</div>
+                            </div>
+                            
+                            <div class="card-metrics">
+                                <div class="metric-row">
+                                    <div class="metric-item">
+                                        <span class="metric-label">Spent</span>
+                                        <span class="metric-value">$2,450</span>
+                                    </div>
+                                    <div class="metric-item">
+                                        <span class="metric-label">Impressions</span>
+                                        <span class="metric-value">45.2K</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="performance-grid">
+                                    <div class="perf-item">
+                                        <div class="perf-icon positive">
+                                            <i class="fas fa-arrow-down"></i>
+                                        </div>
+                                        <div class="perf-content">
+                                            <span class="perf-value">$1.25</span>
+                                            <span class="perf-label">CPC</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="perf-item">
+                                        <div class="perf-icon positive">
+                                            <i class="fas fa-arrow-up"></i>
+                                        </div>
+                                        <div class="perf-content">
+                                            <span class="perf-value">3.2%</span>
+                                            <span class="perf-label">CTR</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="perf-item">
+                                        <div class="perf-icon positive">
+                                            <i class="fas fa-chart-line"></i>
+                                        </div>
+                                        <div class="perf-content">
+                                            <span class="perf-value">280%</span>
+                                            <span class="perf-label">ROI</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="marketing-card instagram">
+                            <div class="card-header">
+                                <div class="platform-icon">
+                                    <i class="fab fa-instagram"></i>
+                                </div>
+                                <div class="platform-info">
+                                    <h4>Instagram Ads</h4>
+                                    <span class="platform-status active">Active Campaigns</span>
+                                </div>
+                                <div class="campaign-count">2 campaigns</div>
+                            </div>
+                            
+                            <div class="card-metrics">
+                                <div class="metric-row">
+                                    <div class="metric-item">
+                                        <span class="metric-label">Spent</span>
+                                        <span class="metric-value">$1,800</span>
+                                    </div>
+                                    <div class="metric-item">
+                                        <span class="metric-label">Impressions</span>
+                                        <span class="metric-value">38.7K</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="performance-grid">
+                                    <div class="perf-item">
+                                        <div class="perf-icon positive">
+                                            <i class="fas fa-arrow-down"></i>
+                                        </div>
+                                        <div class="perf-content">
+                                            <span class="perf-value">$0.95</span>
+                                            <span class="perf-label">CPC</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="perf-item">
+                                        <div class="perf-icon positive">
+                                            <i class="fas fa-arrow-up"></i>
+                                        </div>
+                                        <div class="perf-content">
+                                            <span class="perf-value">4.1%</span>
+                                            <span class="perf-label">CTR</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="perf-item">
+                                        <div class="perf-icon positive">
+                                            <i class="fas fa-chart-line"></i>
+                                        </div>
+                                        <div class="perf-content">
+                                            <span class="perf-value">320%</span>
+                                            <span class="perf-label">ROI</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lead Process Automation Screen -->
+            <div class="screen" id="leads">
+                <div class="pipeline-header">
+                    <h1>Lead Process Automation</h1>
+                    <div class="pipeline-actions">
+                        <button class="btn btn-primary" onclick="openModal('newLeadModal')">
+                            <i class="fas fa-plus"></i> New Lead
+                        </button>
+                        <button class="btn btn-secondary">
+                            <i class="fas fa-filter"></i> Filters
+                        </button>
+                        <button class="btn btn-secondary">
+                            <i class="fas fa-download"></i> Export
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Filters Bar -->
+                <div class="filters-bar">
+                    <div class="filter-group">
+                        <label>Location:</label>
+                        <select>
+                            <option>All Locations</option>
+                            <option>Downtown Center</option>
+                            <option>Westside Studio</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label>Date Range:</label>
+                        <select>
+                            <option>Last 30 Days</option>
+                            <option>Last 90 Days</option>
+                            <option>Last 6 Months</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label>Source:</label>
+                        <select>
+                            <option>All Sources</option>
+                            <option>Facebook Ads</option>
+                            <option>Referral</option>
+                            <option>Website</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label>Assigned To:</label>
+                        <select>
+                            <option>All LDRs</option>
+                            <option>John Smith</option>
+                            <option>Sarah Wilson</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- CRM Integration Status -->
+                <div class="crm-integration">
+                    <h3>CRM Integration Status</h3>
+                    <div class="crm-grid">
+                        <div class="crm-card">
+                            <div class="crm-icon salesforce">
+                                <i class="fab fa-salesforce"></i>
+                            </div>
+                            <div class="crm-content">
+                                <h4>Salesforce</h4>
+                                <p>Two-way sync active</p>
+                                <span class="sync-status active">Synced</span>
+                            </div>
+                        </div>
+                        
+                        <div class="crm-card">
+                            <div class="crm-icon hubspot">
+                                <i class="fas fa-hubspot"></i>
+                            </div>
+                            <div class="crm-content">
+                                <h4>HubSpot</h4>
+                                <p>Two-way sync active</p>
+                                <span class="sync-status active">Synced</span>
+                            </div>
+                        </div>
+                        
+                        <div class="crm-card">
+                            <div class="crm-icon zoho">
+                                <i class="fas fa-cloud"></i>
+                            </div>
+                            <div class="crm-content">
+                                <h4>Zoho</h4>
+                                <p>Two-way sync active</p>
+                                <span class="sync-status active">Synced</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Automated Notifications & Tasks -->
+                <div class="automated-notifications">
+                    <h3>Automated Notifications & Tasks</h3>
+                    <div class="notification-grid">
+                        <div class="notification-card">
+                            <div class="notification-icon task">
+                                <i class="fas fa-tasks"></i>
+                            </div>
+                            <div class="notification-content">
+                                <h4>Follow-up Task Generated</h4>
+                                <p>Emma Thompson - Lead added 2 days ago</p>
+                                <span class="task-assigned">Assigned to: John Smith</span>
+                                <span class="task-deadline">Due: Today</span>
+                            </div>
+                        </div>
+                        
+                        <div class="notification-card">
+                            <div class="notification-icon reminder">
+                                <i class="fas fa-bell"></i>
+                            </div>
+                            <div class="notification-content">
+                                <h4>Trial Reminder Sent</h4>
+                                <p>Lisa Rodriguez - Trial scheduled for tomorrow</p>
+                                <span class="reminder-sent">SMS & Email sent</span>
+                                <span class="reminder-time">Sent: 2 hours ago</span>
+                            </div>
+                        </div>
+                        
+                        <div class="notification-card">
+                            <div class="notification-icon crm">
+                                <i class="fas fa-sync"></i>
+                            </div>
+                            <div class="notification-content">
+                                <h4>CRM Sync Completed</h4>
+                                <p>All lead updates synced to Salesforce</p>
+                                <span class="sync-time">Last sync: 5 minutes ago</span>
+                                <span class="sync-status">Status: Success</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kanban Board - 3 Stage Process: Lead → Trial → Enrolled -->
+                <div class="kanban-board">
+                    <div class="kanban-column">
+                        <div class="column-header">
+                            <h3>Lead</h3>
+                            <span class="lead-count">12</span>
+                        </div>
+                        <div class="lead-cards">
+                            <div class="lead-card">
+                                <div class="lead-header">
+                                    <h4>Emma Thompson</h4>
+                                    <span class="lead-age">8 years</span>
+                                </div>
+                                <p class="lead-program">Soccer Program</p>
+                                <p class="lead-source">Facebook Ads</p>
+                                <div class="lead-assigned">
+                                    <span>Assigned: John Smith</span>
+                                </div>
+                                <div class="lead-days">
+                                    <span>2 days in stage</span>
+                                </div>
+                                <div class="lead-timestamp">
+                                    <span>Added: May 15, 2024 10:30 AM</span>
+                                </div>
+                                <div class="lead-status-changes">
+                                    <span class="status-change">Status: Lead → Trial (May 17, 2024)</span>
+                                </div>
+                                <div class="lead-franchisee">
+                                    <span>Franchisee: Downtown Center</span>
+                                </div>
+                            </div>
+                            
+                            <div class="lead-card">
+                                <div class="lead-header">
+                                    <h4>Michael Chen</h4>
+                                    <span class="lead-age">12 years</span>
+                                </div>
+                                <p class="lead-program">Basketball Program</p>
+                                <p class="lead-source">Referral</p>
+                                <div class="lead-assigned">
+                                    <span>Assigned: Sarah Wilson</span>
+                                </div>
+                                <div class="lead-days">
+                                    <span>1 day in stage</span>
+                                </div>
+                                <div class="lead-timestamp">
+                                    <span>Added: May 16, 2024 2:15 PM</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="kanban-column">
+                        <div class="column-header">
+                            <h3>Trial</h3>
+                            <span class="lead-count">8</span>
+                        </div>
+                        <div class="lead-cards">
+                            <div class="lead-card">
+                                <div class="lead-header">
+                                    <h4>Lisa Rodriguez</h4>
+                                    <span class="lead-age">10 years</span>
+                                </div>
+                                <p class="lead-program">Swimming Program</p>
+                                <p class="lead-source">Website</p>
+                                <div class="lead-assigned">
+                                    <span>Assigned: John Smith</span>
+                                </div>
+                                <div class="lead-days">
+                                    <span>3 days in stage</span>
+                                </div>
+                                <div class="lead-timestamp">
+                                    <span>Trial Date: May 20, 2024 4:00 PM</span>
+                                </div>
+                            </div>
+                            
+                            <div class="lead-card">
+                                <div class="lead-header">
+                                    <h4>David Kim</h4>
+                                    <span class="lead-age">9 years</span>
+                                </div>
+                                <p class="lead-program">Tennis Program</p>
+                                <p class="lead-source">Facebook Ads</p>
+                                <div class="lead-assigned">
+                                    <span>Assigned: Sarah Wilson</span>
+                                </div>
+                                <div class="lead-days">
+                                    <span>1 day in stage</span>
+                                </div>
+                                <div class="lead-timestamp">
+                                    <span>Trial Date: May 22, 2024 3:30 PM</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="kanban-column">
+                        <div class="column-header">
+                            <h3>Enrolled</h3>
+                            <span class="lead-count">15</span>
+                        </div>
+                        <div class="lead-cards">
+                            <div class="lead-card">
+                                <div class="lead-header">
+                                    <h4>Sophie Williams</h4>
+                                    <span class="lead-age">11 years</span>
+                                </div>
+                                <p class="lead-program">Dance Program</p>
+                                <p class="lead-source">Referral</p>
+                                <div class="lead-assigned">
+                                    <span>Assigned: John Smith</span>
+                                </div>
+                                <div class="lead-days">
+                                    <span>5 days in stage</span>
+                                </div>
+                                <div class="lead-timestamp">
+                                    <span>Enrolled: May 18, 2024 11:00 AM</span>
+                                </div>
+                            </div>
+                            
+                            <div class="lead-card">
+                                <div class="lead-header">
+                                    <h4>Alex Johnson</h4>
+                                    <span class="lead-age">7 years</span>
+                                </div>
+                                <p class="lead-program">Soccer Program</p>
+                                <p class="lead-source>Website</p>
+                                <div class="lead-assigned">
+                                    <span>Assigned: Sarah Wilson</span>
+                                </div>
+                                <div class="lead-days">
+                                    <span>5 days in stage</span>
+                                </div>
+                                <div class="lead-timestamp">
+                                    <span>Enrolled: May 17, 2024 9:00 AM</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Conversion Funnel - 3 Stage Process -->
+                <div class="conversion-funnel">
+                    <h3>Conversion Funnel</h3>
+                    <div class="funnel-metrics">
+                        <div class="funnel-stage">
+                            <span class="stage-name">Lead</span>
+                            <span class="stage-count">12</span>
+                            <span class="stage-percentage">100%</span>
+                        </div>
+                        <div class="funnel-arrow">→</div>
+                        <div class="funnel-stage">
+                            <span class="stage-name">Trial</span>
+                            <span class="stage-count">8</span>
+                            <span class="stage-percentage">67%</span>
+                        </div>
+                        <div class="funnel-arrow">→</div>
+                        <div class="funnel-stage">
+                            <span class="stage-name">Enrolled</span>
+                            <span class="stage-count">15</span>
+                            <span class="stage-percentage">125%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Conversion Rate Analytics & Stage Duration -->
+                <div class="conversion-analytics">
+                    <h3>Conversion Rate Analytics & Stage Duration</h3>
+                    <div class="analytics-grid">
+                        <div class="analytics-card">
+                            <h4>Conversion Rates by Source</h4>
+                            <div class="source-conversion">
+                                <div class="source-item">
+                                    <span class="source-name">Facebook Ads</span>
+                                    <div class="conversion-bar">
+                                        <div class="conversion-fill" style="width: 75%"></div>
+                                    </div>
+                                    <span class="conversion-rate">75%</span>
+                                </div>
+                                <div class="source-item">
+                                    <span class="source-name">Referral</span>
+                                    <div class="conversion-bar">
+                                        <div class="conversion-fill" style="width: 85%"></div>
+                                    </div>
+                                    <span class="conversion-rate">85%</span>
+                                </div>
+                                <div class="source-item">
+                                    <span class="source-name">Website</span>
+                                    <div class="conversion-bar">
+                                        <div class="conversion-fill" style="width: 60%"></div>
+                                    </div>
+                                    <span class="conversion-rate">60%</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="analytics-card">
+                            <h4>Stage Duration Analysis</h4>
+                            <div class="duration-stats">
+                                <div class="duration-item">
+                                    <span class="duration-label">Lead to Trial:</span>
+                                    <span class="duration-value">2.3 days</span>
+                                </div>
+                                <div class="duration-item">
+                                    <span class="duration-label">Trial to Enrollment:</span>
+                                    <span class="duration-value">1.8 days</span>
+                                </div>
+                                <div class="duration-item">
+                                    <span class="duration-label">Total Conversion Time:</span>
+                                    <span class="duration-value">4.1 days</span>
+                                </div>
+                            </div>
+                            
+                            <div class="duration-trend">
+                                <h5>Duration Trend (Last 30 Days)</h5>
+                                <div class="trend-chart">
+                                    <div class="trend-line"></div>
+                                    <div class="trend-points">
+                                        <div class="trend-point" style="top: 20%"></div>
+                                        <div class="trend-point" style="top: 35%"></div>
+                                        <div class="trend-point" style="top: 25%"></div>
+                                        <div class="trend-point" style="top: 15%"></div>
+                                        <div class="trend-point" style="top: 10%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Labor & Gross Management Screen -->
+            <div class="screen" id="labor">
+                <div class="labor-header">
+                    <h1>Labor & Gross Management</h1>
+                    <div class="labor-actions">
+                        <button class="btn btn-primary">
+                            <i class="fas fa-plus"></i> Add Class
+                        </button>
+                        <button class="btn btn-secondary">
+                            <i class="fas fa-filter"></i> Filters
+                        </button>
+                        <button class="btn btn-secondary">
+                            <i class="fas fa-download"></i> Export
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Summary Metrics -->
+                <div class="summary-metrics">
+                    <div class="metric-card">
+                        <h3>Total Revenue</h3>
+                        <p>$127,450</p>
+                    </div>
+                    <div class="metric-card">
+                        <h3>Total Labor Cost</h3>
+                        <p>$36,120</p>
+                    </div>
+                    <div class="metric-card">
+                        <h3>Average Labor %</h3>
+                        <p>28.3%</p>
+                    </div>
+                    <div class="metric-card">
+                        <h3>Total Margin</h3>
+                        <p>$91,330</p>
+                    </div>
+                </div>
+
+                <!-- Labor Hours Tracking -->
+                <div class="labor-hours-tracking">
+                    <h3>Labor Hours & Cost Per Class</h3>
+                    <div class="hours-summary">
+                        <div class="hours-stat">
+                            <span class="stat-label">Total Hours This Month:</span>
+                            <span class="stat-value">1,240 hrs</span>
+                        </div>
+                        <div class="hours-stat">
+                            <span class="stat-label">Average Cost Per Hour:</span>
+                            <span class="stat-value">$29.13</span>
+                        </div>
+                        <div class="hours-stat">
+                            <span class="stat-label">Overtime Hours:</span>
+                            <span class="stat-value">45 hrs</span>
+                        </div>
+                    </div>
+                    
+                    <div class="hours-breakdown">
+                        <h4>Hours Breakdown by Class</h4>
+                        <div class="hours-chart">
+                            <div class="hours-bar">
+                                <span class="class-name">Soccer</span>
+                                <div class="hours-visual">
+                                    <div class="hours-fill" style="width: 80%"></div>
+                                </div>
+                                <span class="hours-value">320 hrs</span>
+                            </div>
+                            <div class="hours-bar">
+                                <span class="class-name">Basketball</span>
+                                <div class="hours-visual">
+                                    <div class="hours-fill" style="width: 65%"></div>
+                                </div>
+                                <span class="hours-value">260 hrs</span>
+                            </div>
+                            <div class="hours-bar">
+                                <span class="class-name">Swimming</span>
+                                <div class="hours-visual">
+                                    <div class="hours-fill" style="width: 45%"></div>
+                                </div>
+                                <span class="hours-value">180 hrs</span>
+                            </div>
+                            <div class="hours-bar">
+                                <span class="class-name">Tennis</span>
+                                <div class="hours-visual">
+                                    <div class="hours-fill" style="width: 55%"></div>
+                                </div>
+                                <span class="hours-value">220 hrs</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Threshold Alerts -->
+                <div class="threshold-alerts">
+                    <h3>Labor Threshold Alerts</h3>
+                    <div class="alert-list">
+                        <div class="alert-item warning">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <div class="alert-content">
+                                <h4>Basketball Advanced Class</h4>
+                                <p>Labor cost at 35% - approaching 30% threshold</p>
+                                <span class="alert-location">Westside Studio</span>
+                            </div>
+                        </div>
+                        
+                        <div class="alert-item danger">
+                            <i class="fas fa-times-circle"></i>
+                            <div class="alert-content">
+                                <h4>Swimming Intermediate Class</h4>
+                                <p>Labor cost at 40% - exceeds 30% threshold</p>
+                                <span class="alert-location">Downtown Center</span>
+                            </div>
+                        </div>
+                        
+                        <div class="alert-item success">
+                            <i class="fas fa-check-circle"></i>
+                            <div class="alert-content">
+                                <h4>Soccer Beginners Class</h4>
+                                <p>Labor cost at 20% - within optimal range</p>
+                                <span class="alert-location">North Campus</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Visual Comparison Charts -->
+                <div class="comparison-charts">
+                    <h3>Labor % vs. Gross Revenue Comparison</h3>
+                    <div class="chart-grid">
+                        <div class="chart-container">
+                            <h4>Labor Cost vs. Revenue by Class</h4>
+                            <div class="comparison-chart">
+                                <div class="chart-bars">
+                                    <div class="bar-group">
+                                        <div class="revenue-bar" style="height: 80%"></div>
+                                        <div class="labor-bar" style="height: 20%"></div>
+                                        <span class="class-name">Soccer</span>
+                                    </div>
+                                    <div class="bar-group">
+                                        <div class="revenue-bar" style="height: 60%"></div>
+                                        <div class="labor-bar" style="height: 35%"></div>
+                                        <span class="class-name">Basketball</span>
+                                    </div>
+                                    <div class="bar-group">
+                                        <div class="revenue-bar" style="height: 40%"></div>
+                                        <div class="labor-bar" style="height: 40%"></div>
+                                        <span class="class-name">Swimming</span>
+                                    </div>
+                                    <div class="bar-group">
+                                        <div class="revenue-bar" style="height: 70%"></div>
+                                        <div class="labor-bar" style="height: 20%"></div>
+                                        <span class="class-name">Tennis</span>
+                                    </div>
+                                </div>
+                                <div class="chart-legend">
+                                    <div class="legend-item">
+                                        <span class="legend-color revenue"></span>
+                                        <span>Revenue</span>
+                                    </div>
+                                    <div class="legend-item">
+                                        <span class="legend-color labor"></span>
+                                        <span>Labor Cost</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Data Table -->
+                <div class="data-table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Class Name <i class="fas fa-sort"></i></th>
+                                <th>Schedule <i class="fas fa-sort"></i></th>
+                                <th>Instructor <i class="fas fa-sort"></i></th>
+                                <th>Students <i class="fas fa-sort"></i></th>
+                                <th>Revenue <i class="fas fa-sort"></i></th>
+                                <th>Labor Cost <i class="fas fa-sort"></i></th>
+                                <th>Labor % <i class="fas fa-sort"></i></th>
+                                <th>Margin <i class="fas fa-sort"></i></th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="labor-good">
+                                <td>Soccer Beginners</td>
+                                <td>Mon/Wed 4:00 PM</td>
+                                <td>Coach Mike</td>
+                                <td>15</td>
+                                <td>$2,400</td>
+                                <td>$480</td>
+                                <td>20.0%</td>
+                                <td>$1,920</td>
+                                <td>
+                                    <button class="btn-icon"><i class="fas fa-eye"></i></button>
+                                    <button class="btn-icon"><i class="fas fa-edit"></i></button>
+                                </td>
+                            </tr>
+                            <tr class="labor-warning">
+                                <td>Basketball Advanced</td>
+                                <td>Tue/Thu 5:00 PM</td>
+                                <td>Coach Sarah</td>
+                                <td>12</td>
+                                <td>$1,800</td>
+                                <td>$630</td>
+                                <td>35.0%</td>
+                                <td>$1,170</td>
+                                <td>
+                                    <button class="btn-icon"><i class="fas fa-eye"></i></button>
+                                    <button class="btn-icon"><i class="fas fa-edit"></i></button>
+                                </td>
+                            </tr>
+                            <tr class="labor-danger">
+                                <td>Swimming Intermediate</td>
+                                <td>Wed/Fri 3:00 PM</td>
+                                <td>Coach Alex</td>
+                                <td>8</td>
+                                <td>$1,200</td>
+                                <td>$480</td>
+                                <td>40.0%</td>
+                                <td>$720</td>
+                                <td>
+                                    <button class="btn-icon"><i class="fas fa-eye"></i></button>
+                                    <button class="btn-icon"><i class="fas fa-edit"></i></button>
+                                </td>
+                            </tr>
+                            <tr class="labor-good">
+                                <td>Tennis Beginners</td>
+                                <td>Sat 10:00 AM</td>
+                                <td>Coach David</td>
+                                <td>10</td>
+                                <td>$1,500</td>
+                                <td>$300</td>
+                                <td>20.0%</td>
+                                <td>$1,200</td>
+                                <td>
+                                    <button class="btn-icon"><i class="fas fa-eye"></i></button>
+                                    <button class="btn-icon"><i class="fas fa-edit"></i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Payment Tracking & Reports Screen -->
+            <div class="screen" id="payments">
+                <div class="payments-header">
+                    <h1>Payment Tracking & Reports</h1>
+                    <div class="payments-actions">
+                        <button class="btn btn-primary">
+                            <i class="fas fa-plus"></i> New Payment
+                        </button>
+                        <button class="btn btn-secondary">
+                            <i class="fas fa-filter"></i> Filters
+                        </button>
+                    </div>
+                </div>
+
+                <div class="payments-layout">
+                    <!-- Left Sidebar -->
+                    <div class="payments-sidebar">
+                        <h3>Report Types</h3>
+                        <ul class="report-menu">
+                            <li class="active"><i class="fas fa-chart-line"></i> P&L Statements</li>
+                            <li><i class="fas fa-crown"></i> Royalty Payments</li>
+                            <li><i class="fas fa-exclamation-triangle"></i> Failed Payments</li>
+                            <li><i class="fas fa-sync"></i> Subscriptions</li>
+                        </ul>
+                    </div>
+
+                    <!-- Main Content -->
+                    <div class="payments-main">
+                        <div class="filters-section">
+                            <div class="filter-group">
+                                <label>Date Range:</label>
+                                <select>
+                                    <option>Last 30 Days</option>
+                                    <option>Last 90 Days</option>
+                                    <option>Last 6 Months</option>
+                                    <option>Custom Range</option>
+                                </select>
+                            </div>
+                            
+                            <div class="filter-group">
+                                <label>Location:</label>
+                                <select>
+                                    <option>All Locations</option>
+                                    <option>Downtown Center</option>
+                                    <option>Westside Studio</option>
+                                </select>
+                            </div>
+                            
+                            <div class="filter-group">
+                                <label>Report Format:</label>
+                                <select>
+                                    <option>PDF</option>
+                                    <option>Excel</option>
+                                    <option>CSV</option>
+                                </select>
+                            </div>
+                            
+                            <button class="btn btn-primary">Generate Report</button>
+                        </div>
+
+                        <div class="report-content">
+                            <h3>P&L Statement - Downtown Center</h3>
+                            
+                            <!-- Royalty Payments & Outstanding Dues -->
+                            <div class="royalty-tracking">
+                                <h4>Royalty Payments & Outstanding Dues</h4>
+                                <div class="royalty-summary">
+                                    <div class="royalty-stat">
+                                        <span class="stat-label">Total Royalties Due:</span>
+                                        <span class="stat-value">$12,500</span>
+                                    </div>
+                                    <div class="royalty-stat">
+                                        <span class="stat-label">Outstanding Dues:</span>
+                                        <span class="stat-value">$8,200</span>
+                                    </div>
+                                    <div class="royalty-stat">
+                                        <span class="stat-label">Overdue Payments:</span>
+                                        <span class="stat-value">$4,300</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="royalty-breakdown">
+                                    <h5>Payment Breakdown by Location</h5>
+                                    <div class="royalty-table">
+                                        <table>
+                                            <thead>
+                                                <tr>
+                                                    <th>Location</th>
+                                                    <th>Royalty Amount</th>
+                                                    <th>Due Date</th>
+                                                    <th>Status</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td>Westside Studio</td>
+                                                    <td>$2,500</td>
+                                                    <td>May 25, 2024</td>
+                                                    <td><span class="status-badge warning">Due Soon</span></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>North Campus</td>
+                                                    <td>$1,800</td>
+                                                    <td>May 29, 2024</td>
+                                                    <td><span class="status-badge info">Upcoming</span></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Downtown Center</td>
+                                                    <td>$3,200</td>
+                                                    <td>May 15, 2024</td>
+                                                    <td><span class="status-badge danger">Overdue</span></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>East Campus</td>
+                                                    <td>$2,000</td>
+                                                    <td>June 1, 2024</td>
+                                                    <td><span class="status-badge success">On Track</span></td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Automated Payment Reminders -->
+                            <div class="payment-reminders">
+                                <h4>Payment Reminders & Deadlines</h4>
+                                <div class="reminder-list">
+                                    <div class="reminder-item urgent">
+                                        <i class="fas fa-exclamation-circle"></i>
+                                        <div class="reminder-content">
+                                            <h5>Royalty Payment Due</h5>
+                                            <p>Westside Studio - $2,500 due in 3 days</p>
+                                            <span class="reminder-date">Due: May 25, 2024</span>
+                                        </div>
+                                    </div>
+                                    <div class="reminder-item warning">
+                                        <i class="fas fa-clock"></i>
+                                        <div class="reminder-content">
+                                            <h5>Subscription Renewal</h5>
+                                            <p>North Campus - $1,800 due in 7 days</p>
+                                            <span class="reminder-date">Due: May 29, 2024</span>
+                                        </div>
+                                    </div>
+                                    <div class="reminder-item info">
+                                        <i class="fas fa-info-circle"></i>
+                                        <div class="reminder-content">
+                                            <h5>Monthly Report</h5>
+                                            <p>All locations - Monthly P&L due in 2 days</p>
+                                            <span class="reminder-date">Due: May 26, 2024</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="report-summary">
+                                <div class="summary-item">
+                                    <span class="label">Total Revenue:</span>
+                                    <span class="value positive">$45,200</span>
+                                </div>
+                                <div class="summary-item">
+                                    <span class="label">Total Expenses:</span>
+                                    <span class="value negative">$32,150</span>
+                                </div>
+                                <div class="summary-item">
+                                    <span class="label">Net Profit:</span>
+                                    <span class="value positive">$13,050</span>
+                                </div>
+                            </div>
+
+                            <div class="report-table">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Category</th>
+                                            <th>Amount</th>
+                                            <th>Percentage</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Class Revenue</td>
+                                            <td>$38,400</td>
+                                            <td>85.0%</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Equipment Sales</td>
+                                            <td>$4,800</td>
+                                            <td>10.6%</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Other Income</td>
+                                            <td>$2,000</td>
+                                            <td>4.4%</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Labor Costs</td>
+                                            <td>-$18,200</td>
+                                            <td>40.3%</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Rent & Utilities</td>
+                                            <td>-$8,500</td>
+                                            <td>18.8%</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Marketing</td>
+                                            <td>-$3,200</td>
+                                            <td>7.1%</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Other Expenses</td>
+                                            <td>-$2,250</td>
+                                            <td>5.0%</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Summer Camp Module Screen -->
+            <div class="screen" id="summer-camp">
+                <div class="camp-header">
+                    <h1>Summer Camp Module</h1>
+                    <div class="camp-actions">
+                        <button class="btn btn-primary" onclick="openModal('newCampModal')">
+                            <i class="fas fa-plus"></i> New Camp Session
+                        </button>
+                        <button class="btn btn-secondary">
+                            <i class="fas fa-download"></i> Export Roster
+                        </button>
+                    </div>
+                </div>
+
+                <div class="camp-layout">
+                    <!-- Calendar View -->
+                    <div class="camp-calendar">
+                        <div class="calendar-header">
+                            <button class="btn-icon"><i class="fas fa-chevron-left"></i></button>
+                            <h3>June 2024</h3>
+                            <button class="btn-icon"><i class="fas fa-chevron-right"></i></button>
+                        </div>
+                        
+                        <div class="calendar-grid">
+                            <div class="calendar-day-header">Sun</div>
+                            <div class="calendar-day-header">Mon</div>
+                            <div class="calendar-day-header">Tue</div>
+                            <div class="calendar-day-header">Wed</div>
+                            <div class="calendar-day-header">Thu</div>
+                            <div class="calendar-day-header">Fri</div>
+                            <div class="calendar-day-header">Sat</div>
+                            
+                            <div class="calendar-day"></div>
+                            <div class="calendar-day"></div>
+                            <div class="calendar-day"></div>
+                            <div class="calendar-day"></div>
+                            <div class="calendar-day"></div>
+                            <div class="calendar-day"></div>
+                            <div class="calendar-day"></div>
+                            
+                            <div class="calendar-day"></div>
+                            <div class="calendar-day"></div>
+                            <div class="calendar-day"></div>
+                            <div class="calendar-day"></div>
+                            <div class="calendar-day"></div>
+                            <div class="calendar-day"></div>
+                            <div class="calendar-day"></div>
+                            
+                            <div class="calendar-day"></div>
+                            <div class="calendar-day"></div>
+                            <div class="calendar-day">
+                                <div class="camp-session" style="background-color: #5e72e4;">
+                                    <span class="session-name">Soccer Camp</span>
+                                    <span class="session-capacity">15/20</span>
+                                </div>
+                            </div>
+                            <div class="calendar-day">
+                                <div class="camp-session" style="background-color: #f5365c;">
+                                    <span class="session-name">Basketball Camp</span>
+                                    <span class="session-capacity">18/20</span>
+                                </div>
+                            </div>
+                            <div class="calendar-day">
+                                <div class="camp-session" style="background-color: #11cdef;">
+                                    <span class="session-name">Swimming Camp</span>
+                                    <span class="session-capacity">12/20</span>
+                                </div>
+                            </div>
+                            <div class="calendar-day"></div>
+                            
+                            <div class="calendar-day"></div>
+                            <div class="calendar-day"></div>
+                            <div class="calendar-day"></div>
+                            <div class="calendar-day"></div>
+                            <div class="calendar-day"></div>
+                            <div class="calendar-day"></div>
+                            <div class="calendar-day"></div>
+                        </div>
+                    </div>
+
+                    <!-- Session Details Panel -->
+                    <div class="session-details">
+                        <h3>Session Details</h3>
+                        <div class="session-info">
+                            <div class="info-group">
+                                <label>Camp Name:</label>
+                                <span>Soccer Camp</span>
+                            </div>
+                            <div class="info-group">
+                                <label>Date:</label>
+                                <span>June 3-7, 2024</span>
+                            </div>
+                            <div class="info-group">
+                                <label>Time:</label>
+                                <span>9:00 AM - 3:00 PM</span>
+                            </div>
+                            <div class="info-group">
+                                <label>Capacity:</label>
+                                <span>20 students</span>
+                            </div>
+                            <div class="info-group">
+                                <label>Enrolled:</label>
+                                <span>15 students</span>
+                            </div>
+                            <div class="info-group">
+                                <label>Revenue:</label>
+                                <span>$3,000</span>
+                            </div>
+                        </div>
+
+                        <div class="session-tabs">
+                            <button class="tab-btn active">Roster</button>
+                            <button class="tab-btn">Waitlist</button>
+                            <button class="tab-btn">Payments</button>
+                            <button class="tab-btn">Progress</button>
+                        </div>
+
+                        <div class="roster-list">
+                            <div class="roster-item">
+                                <span class="student-name">Emma Thompson</span>
+                                <span class="payment-status paid">Paid</span>
+                                <span class="registration-date">May 15, 2024</span>
+                            </div>
+                            <div class="roster-item">
+                                <span class="student-name">Michael Chen</span>
+                                <span class="payment-status paid">Paid</span>
+                                <span class="registration-date">May 18, 2024</span>
+                            </div>
+                            <div class="roster-item">
+                                <span class="student-name">Lisa Rodriguez</span>
+                                <span class="payment-status pending">Pending</span>
+                                <span class="registration-date">May 20, 2024</span>
+                            </div>
+                        </div>
+
+                        <!-- Payment Processing Summary -->
+                        <div class="payment-summary">
+                            <h4>Payment Summary</h4>
+                            <div class="payment-stats">
+                                <div class="stat-item">
+                                    <span class="stat-label">Total Revenue:</span>
+                                    <span class="stat-value">$3,000</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">Paid:</span>
+                                    <span class="stat-value">$2,000</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">Pending:</span>
+                                    <span class="stat-value">$1,000</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Payment Processing & Receipts -->
+                        <div class="payment-processing">
+                            <h4>Payment Processing & Receipts</h4>
+                            <div class="payment-methods">
+                                <div class="method-card">
+                                    <div class="method-icon">
+                                        <i class="fas fa-credit-card"></i>
+                                    </div>
+                                    <div class="method-content">
+                                        <h5>Credit Card</h5>
+                                        <p>Processed: $1,200</p>
+                                        <span class="method-status active">Active</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="method-card">
+                                    <div class="method-icon">
+                                        <i class="fas fa-university"></i>
+                                    </div>
+                                    <div class="method-content">
+                                        <h5>Bank Transfer</h5>
+                                        <p>Processed: $800</p>
+                                        <span class="method-status active">Active</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="method-card">
+                                    <div class="method-icon">
+                                        <i class="fas fa-money-bill-wave"></i>
+                                    </div>
+                                    <div class="method-content">
+                                        <h5>Cash</h5>
+                                        <p>Processed: $0</p>
+                                        <span class="method-status inactive">Inactive</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="receipt-management">
+                                <h5>Receipt Management</h5>
+                                <div class="receipt-stats">
+                                    <div class="receipt-stat">
+                                        <span class="stat-label">Receipts Generated:</span>
+                                        <span class="stat-value">15</span>
+                                    </div>
+                                    <div class="receipt-stat">
+                                        <span class="stat-label">Email Receipts:</span>
+                                        <span class="stat-value">12</span>
+                                    </div>
+                                    <div class="receipt-stat">
+                                        <span class="stat-label">Printed Receipts:</span>
+                                        <span class="stat-value">3</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="receipt-actions">
+                                    <button class="btn btn-secondary">
+                                        <i class="fas fa-envelope"></i> Send All Receipts
+                                    </button>
+                                    <button class="btn btn-secondary">
+                                        <i class="fas fa-print"></i> Print Receipts
+                                    </button>
+                                    <button class="btn btn-secondary">
+                                        <i class="fas fa-download"></i> Export Receipts
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Progress Tracking -->
+                        <div class="progress-tracking">
+                            <h4>Camp Progress Tracking</h4>
+                            <div class="progress-items">
+                                <div class="progress-item">
+                                    <span class="progress-label">Skill Development</span>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 75%"></div>
+                                    </div>
+                                    <span class="progress-percentage">75%</span>
+                                </div>
+                                <div class="progress-item">
+                                    <span class="progress-label">Team Building</span>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 60%"></div>
+                                    </div>
+                                    <span class="progress-percentage">60%</span>
+                                </div>
+                                <div class="progress-item">
+                                    <span class="progress-label">Fitness Goals</span>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 85%"></div>
+                                    </div>
+                                    <span class="progress-percentage">85%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Attendance Tracking -->
+                        <div class="attendance-tracking">
+                            <h4>Attendance Tracking</h4>
+                            <div class="attendance-summary">
+                                <div class="attendance-stat">
+                                    <span class="stat-label">Total Sessions:</span>
+                                    <span class="stat-value">20</span>
+                                </div>
+                                <div class="attendance-stat">
+                                    <span class="stat-label">Average Attendance:</span>
+                                    <span class="stat-value">85%</span>
+                                </div>
+                                <div class="attendance-stat">
+                                    <span class="stat-label">Perfect Attendance:</span>
+                                    <span class="stat-value">8 students</span>
+                                </div>
+                            </div>
+                            
+                            <div class="attendance-chart">
+                                <h5>Weekly Attendance Trend</h5>
+                                <div class="attendance-bars">
+                                    <div class="week-bar">
+                                        <span class="week-label">Week 1</span>
+                                        <div class="attendance-bar">
+                                            <div class="attendance-fill" style="height: 90%"></div>
+                                        </div>
+                                        <span class="attendance-percentage">90%</span>
+                                    </div>
+                                    <div class="week-bar">
+                                        <span class="week-label">Week 2</span>
+                                        <div class="attendance-bar">
+                                            <div class="attendance-fill" style="height: 85%"></div>
+                                        </div>
+                                        <span class="attendance-percentage">85%</span>
+                                    </div>
+                                    <div class="week-bar">
+                                        <span class="week-label">Week 3</span>
+                                        <div class="attendance-bar">
+                                            <div class="attendance-fill" style="height: 80%"></div>
+                                        </div>
+                                        <span class="attendance-percentage">80%</span>
+                                    </div>
+                                    <div class="week-bar">
+                                        <span class="week-label">Week 4</span>
+                                        <div class="attendance-bar">
+                                            <div class="attendance-fill" style="height: 88%"></div>
+                                        </div>
+                                        <span class="attendance-percentage">88%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Employee Time Tracking Screen -->
+            <div class="screen" id="employees">
+                <div class="employees-header">
+                    <h1>Employee Time Tracking</h1>
+                    <div class="employees-actions">
+                        <button class="btn btn-primary">
+                            <i class="fas fa-plus"></i> Add Employee
+                        </button>
+                        <button class="btn btn-secondary">
+                            <i class="fas fa-download"></i> Export Payroll
+                        </button>
+                        <button class="btn btn-secondary">
+                            <i class="fas fa-cog"></i> Settings
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Employee Status Overview -->
+                <div class="employee-status">
+                    <div class="status-card">
+                        <div class="status-icon clocked-in">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="status-content">
+                            <h3>Currently Working</h3>
+                            <p class="status-count">8</p>
+                        </div>
+                    </div>
+                    
+                    <div class="status-card">
+                        <div class="status-icon clocked-out">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </div>
+                        <div class="status-content">
+                            <h3>Off Duty</h3>
+                            <p class="status-count">12</p>
+                        </div>
+                    </div>
+                    
+                    <div class="status-card">
+                        <div class="status-icon on-break">
+                            <i class="fas fa-coffee"></i>
+                        </div>
+                        <div class="status-content">
+                            <h3>On Break</h3>
+                            <p class="status-count">3</p>
+                        </div>
+                    </div>
+                    
+                    <div class="status-card">
+                        <div class="status-icon total">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="status-content">
+                            <h3>Total Employees</h3>
+                            <p class="status-count">23</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- GPS & Facial Recognition Status -->
+                <div class="tracking-status">
+                    <h3>Advanced Tracking Features</h3>
+                    <div class="tracking-grid">
+                        <div class="tracking-card">
+                            <div class="tracking-icon gps">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="tracking-content">
+                                <h4>GPS/Geofencing</h4>
+                                <p>Active for 8 employees</p>
+                                <span class="tracking-status-badge active">Active</span>
+                            </div>
+                        </div>
+                        
+                        <div class="tracking-card">
+                            <div class="tracking-icon facial">
+                                <i class="fas fa-camera"></i>
+                            </div>
+                            <div class="tracking-content">
+                                <h4>Facial Recognition</h4>
+                                <p>Optional verification system</p>
+                                <span class="tracking-status-badge optional">Optional</span>
+                            </div>
+                        </div>
+                        
+                        <div class="tracking-card">
+                            <div class="tracking-icon timesheet">
+                                <i class="fas fa-file-alt"></i>
+                            </div>
+                            <div class="tracking-content">
+                                <h4>Timesheet Export</h4>
+                                <p>Payroll integration ready</p>
+                                <span class="tracking-status-badge ready">Ready</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Employee List -->
+                <div class="employee-list">
+                    <div class="list-header">
+                        <h3>Employee Roster</h3>
+                        <div class="list-filters">
+                            <input type="text" placeholder="Search employees..." class="search-input">
+                            <select class="status-filter">
+                                <option>All Status</option>
+                                <option>Clocked In</option>
+                                <option>Clocked Out</option>
+                                <option>On Break</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Timesheet Summaries -->
+                    <div class="timesheet-summaries">
+                        <h4>Timesheet Summaries</h4>
+                        <div class="timesheet-grid">
+                            <div class="timesheet-card">
+                                <h5>This Week</h5>
+                                <div class="timesheet-stats">
+                                    <div class="stat-row">
+                                        <span class="stat-label">Total Hours:</span>
+                                        <span class="stat-value">320 hrs</span>
+                                    </div>
+                                    <div class="stat-row">
+                                        <span class="stat-label">Overtime:</span>
+                                        <span class="stat-value">15 hrs</span>
+                                    </div>
+                                    <div class="stat-row">
+                                        <span class="stat-label">Average Daily:</span>
+                                        <span class="stat-value">8.0 hrs</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="timesheet-card">
+                                <h5>This Month</h5>
+                                <div class="timesheet-stats">
+                                    <div class="stat-row">
+                                        <span class="stat-label">Total Hours:</span>
+                                        <span class="stat-value">1,240 hrs</span>
+                                    </div>
+                                    <div class="stat-row">
+                                        <span class="stat-label">Overtime:</span>
+                                        <span class="stat-value">45 hrs</span>
+                                    </div>
+                                    <div class="stat-row">
+                                        <span class="stat-label">Average Daily:</span>
+                                        <span class="stat-value">7.8 hrs</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Payroll Export Options -->
+                    <div class="payroll-export">
+                        <h4>Payroll Export Options</h4>
+                        <div class="export-options">
+                            <div class="export-option">
+                                <h5>QuickBooks Integration</h5>
+                                <p>Direct export to QuickBooks for payroll processing</p>
+                                <button class="btn btn-primary">
+                                    <i class="fas fa-sync"></i> Sync with QuickBooks
+                                </button>
+                            </div>
+                            
+                            <div class="export-option">
+                                <h5>CSV Export</h5>
+                                <p>Export timesheet data in CSV format for external payroll systems</p>
+                                <button class="btn btn-secondary">
+                                    <i class="fas fa-download"></i> Export CSV
+                                </button>
+                            </div>
+                            
+                            <div class="export-option">
+                                <h5>PDF Reports</h5>
+                                <p>Generate detailed PDF reports for HR and accounting</p>
+                                <button class="btn btn-secondary">
+                                    <i class="fas fa-file-pdf"></i> Generate PDF
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <table class="employee-table">
+                        <thead>
+                            <tr>
+                                <th>Employee</th>
+                                <th>Status</th>
+                                <th>Current Time</th>
+                                <th>Today's Hours</th>
+                                <th>This Week</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div class="employee-info">
+                                        <img src="https://via.placeholder.com/32x32" alt="Employee">
+                                        <div>
+                                            <span class="employee-name">John Smith</span>
+                                            <span class="employee-role">Instructor</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><span class="status-badge clocked-in">Clocked In</span></td>
+                                <td>8:30 AM</td>
+                                <td>2.5 hours</td>
+                                <td>18.5 hours</td>
+                                <td>
+                                    <button class="btn-icon"><i class="fas fa-eye"></i></button>
+                                    <button class="btn-icon"><i class="fas fa-edit"></i></button>
+                                </td>
+                            </tr>
+                            
+                            <tr>
+                                <td>
+                                    <div class="employee-info">
+                                        <img src="https://via.placeholder.com/32x32" alt="Employee">
+                                        <div>
+                                            <span class="employee-name">Sarah Wilson</span>
+                                            <span class="employee-role">Lead Instructor</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><span class="status-badge clocked-out">Clocked Out</span></td>
+                                <td>5:00 PM</td>
+                                <td>8.0 hours</td>
+                                <td>40.0 hours</td>
+                                <td>
+                                    <button class="btn-icon"><i class="fas fa-eye"></i></button>
+                                    <button class="btn-icon"><i class="fas fa-edit"></i></button>
+                                </td>
+                            </tr>
+                            
+                            <tr>
+                                <td>
+                                    <div class="employee-info">
+                                        <img src="https://via.placeholder.com/32x32" alt="Employee">
+                                        <div>
+                                            <span class="employee-name">Mike Johnson</span>
+                                            <span class="employee-role">Assistant</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><span class="status-badge on-break">On Break</span></td>
+                                <td>12:00 PM</td>
+                                <td>3.0 hours</td>
+                                <td>15.5 hours</td>
+                                <td>
+                                    <button class="btn-icon"><i class="fas fa-eye"></i></button>
+                                    <button class="btn-icon"><i class="fas fa-edit"></i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modals -->
+    <div class="modal" id="newLeadModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add New Lead</h3>
+                <button class="modal-close" onclick="closeModal('newLeadModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form class="form">
+                    <div class="form-group">
+                        <label>First Name</label>
+                        <input type="text" placeholder="Enter first name">
+                    </div>
+                    <div class="form-group">
+                        <label>Last Name</label>
+                        <input type="text" placeholder="Enter last name">
+                    </div>
+                    <div class="form-group">
+                        <label>Age</label>
+                        <input type="number" placeholder="Enter age">
+                    </div>
+                    <div class="form-group">
+                        <label>Program Interest</label>
+                        <select>
+                            <option>Soccer</option>
+                            <option>Basketball</option>
+                            <option>Swimming</option>
+                            <option>Tennis</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Source</label>
+                        <select>
+                            <option>Facebook Ads</option>
+                            <option>Referral</option>
+                            <option>Website</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Assigned LDR</label>
+                        <select>
+                            <option>John Smith</option>
+                            <option>Sarah Wilson</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('newLeadModal')">Cancel</button>
+                <button class="btn btn-primary">Add Lead</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="newCampModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Create New Camp Session</h3>
+                <button class="modal-close" onclick="closeModal('newCampModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form class="form">
+                    <div class="form-group">
+                        <label>Camp Name</label>
+                        <input type="text" placeholder="Enter camp name">
+                    </div>
+                    <div class="form-group">
+                        <label>Start Date</label>
+                        <input type="date">
+                    </div>
+                    <div class="form-group">
+                        <label>End Date</label>
+                        <input type="date">
+                    </div>
+                    <div class="form-group">
+                        <label>Start Time</label>
+                        <input type="time">
+                    </div>
+                    <div class="form-group">
+                        <label>End Time</label>
+                        <input type="time">
+                    </div>
+                    <div class="form-group">
+                        <label>Capacity</label>
+                        <input type="number" placeholder="Enter capacity">
+                    </div>
+                    <div class="form-group">
+                        <label>Price</label>
+                        <input type="number" placeholder="Enter price">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('newCampModal')">Cancel</button>
+                <button class="btn btn-primary">Create Camp</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
